@@ -36,32 +36,51 @@
     --soft-shadow: 0 8px 24px rgba(149, 97, 137, 0.12);
 }
 
-* {
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
-body {
+html, body {
     margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
     padding: 28px;
     font-family: 'Poppins', sans-serif;
     background: linear-gradient(180deg, var(--bg), #fff9fb);
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     min-height: 100vh;
+}
+
+.page-container {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    min-width: 0;
 }
 
 /* --- LAYOUT WRAP --- */
 .wrap {
     width: 100%;
-    max-width: 1100px;
+    max-width: 100%;
     padding: 36px;
     border-radius: 28px;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 249, 252, 0.95));
     box-shadow: var(--soft-shadow);
     display: grid;
-    grid-template-columns: 1fr 420px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
     gap: 28px;
+}
+
+.wrap > section,
+.wrap > aside {
+    min-width: 0;
 }
 
 /* --- HEADER & LOGO --- */
@@ -71,11 +90,22 @@ header {
     gap: 16px;
 }
 
+header > div {
+    min-width: 0;
+    flex: 1;
+}
+
 header h1 {
     margin: 0 0 6px 0;
     font-size: 22px;
     line-height: 1.4;
     color: #5e3a47;
+    overflow-wrap: break-word;
+}
+
+.deco {
+    font-size: 0.85em;
+    color: #b86b82;
 }
 
 .logo {
@@ -83,7 +113,7 @@ header h1 {
     height: 64px;
     border-radius: 14px;
     overflow: hidden;
-    flex-shrink: 0; /* Mencegah logo gepeng di layar kecil */
+    flex-shrink: 0;
 }
 
 .logo img {
@@ -96,6 +126,7 @@ header h1 {
     margin: 0;
     font-size: 14px;
     color: var(--muted);
+    overflow-wrap: break-word;
 }
 
 .content {
@@ -113,10 +144,16 @@ header h1 {
     box-shadow: 0 6px 20px rgba(255, 160, 185, 0.08);
 }
 
+.hero > div:last-child {
+    min-width: 0;
+    flex: 1;
+}
+
 .hero h2 {
     margin: 0 0 8px 0;
     font-family: 'Pacifico', cursive;
     font-weight: 400;
+    font-size: 22px;
     color: #7b3b4a;
 }
 
@@ -124,12 +161,13 @@ header h1 {
     margin: 0;
     font-size: 14px;
     color: #6a5160;
+    overflow-wrap: break-word;
 }
 
 .art {
-    width: 120px;
-    height: 120px;
-    flex-shrink: 0; /* Mencegah kotak art menyempit */
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
     border-radius: 16px;
     background: linear-gradient(135deg, var(--mint), var(--lav));
     display: flex;
@@ -143,7 +181,7 @@ header h1 {
 /* --- FEATURES --- */
 .features {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin-top: 18px;
 }
@@ -154,6 +192,7 @@ header h1 {
     padding: 14px;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.5);
+    min-width: 0;
 }
 
 .feature h3 {
@@ -166,11 +205,13 @@ header h1 {
     margin: 0;
     font-size: 13px;
     color: var(--muted);
+    overflow-wrap: break-word;
 }
 
 footer {
     margin-top: 20px;
     color: var(--muted);
+    overflow-wrap: break-word;
 }
 
 /* --- PANEL --- */
@@ -179,6 +220,19 @@ footer {
     padding: 18px;
     border-radius: 16px;
     border: 1px solid rgba(0, 0, 0, 0.03);
+    width: 100%;
+}
+
+.panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.panel-icon, .pc-icon {
+    font-size: 20px;
+    flex-shrink: 0;
 }
 
 .note {
@@ -194,7 +248,7 @@ footer {
 
 input[type=email] {
     flex: 1;
-    min-width: 0; /* Penting agar input tidak memaksa lebar keluar layar */
+    min-width: 0;
     padding: 12px;
     font-size: 14px;
     border-radius: 12px;
@@ -229,6 +283,7 @@ input[type=email] {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
 }
 
 .avatars {
@@ -240,6 +295,7 @@ input[type=email] {
 .avatar {
     width: 48px;
     height: 48px;
+    flex-shrink: 0;
     border-radius: 12px;
     background: linear-gradient(135deg, #ffe6ef, #ffd7e6);
     display: flex;
@@ -257,10 +313,10 @@ input[type=email] {
 
 .float-heart {
     position: absolute;
-    right: 60px;
-    top: 30px;
-    width: 44px;
-    height: 44px;
+    right: 24px;
+    top: 20px;
+    width: 40px;
+    height: 40px;
     border-radius: 10px;
     background: linear-gradient(135deg, #ffd3e0, #ffc0d0);
     display: flex;
@@ -277,57 +333,53 @@ input[type=email] {
 /* --- RESPONSIVE: TABLET --- */
 @media (max-width: 900px) {
     .wrap {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         padding: 24px;
-    }
-
-    .float-heart {
-        right: 24px;
-        top: 20px;
     }
 }
 
 /* --- RESPONSIVE: HP (MOBILE) --- */
 @media (max-width: 600px) {
     body {
-        padding: 12px; /* Ruang napas pas untuk layar HP */
+        padding: 10px;
     }
 
     .wrap {
-        padding: 18px;
+        padding: 16px;
         border-radius: 20px;
-        gap: 20px;
+        gap: 18px;
     }
 
-    /* Header ditumpuk rapi ke tengah */
     header {
         flex-direction: column;
         text-align: center;
+        padding-top: 24px;
     }
 
     header h1 {
-        font-size: 18px;
-        word-break: break-word;
+        font-size: 17px;
     }
 
-    /* Hero ditumpuk vertikal */
+    .deco {
+        display: none; /* Sembunyikan simbol hiasan panjang di HP agar judul tidak berantakan */
+    }
+
     .hero {
         flex-direction: column;
         text-align: center;
-        padding: 18px;
+        padding: 16px;
     }
 
     .art {
-        width: 84px;
-        height: 84px;
+        width: 72px;
+        height: 72px;
+        font-size: 22px;
     }
 
-    /* Fitur jadi 1 kolom penuh */
     .features {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    /* Form subscribe ditumpuk agar tombol tidak sempit */
     .subscribe {
         flex-direction: column;
     }
@@ -337,16 +389,14 @@ input[type=email] {
         padding: 12px;
     }
 
-    /* Tombol preview card dibagi rata */
     .pc-buttons .btn {
         flex: 1;
     }
 
-    /* Perkecil dan geser icon hati agar tidak menutupi teks */
     .float-heart {
-        width: 36px;
-        height: 36px;
-        right: 14px;
-        top: 14px;
+        width: 34px;
+        height: 34px;
+        right: 12px;
+        top: 12px;
     }
 }
