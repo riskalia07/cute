@@ -8,7 +8,7 @@
     background-color: white;
     display: flex;
     justify-content: center;
-    align-items: center; /* FIXED */
+    align-items: center;
     z-index: 9999;
 }
 
@@ -43,11 +43,12 @@
 body {
     margin: 0;
     padding: 28px;
-    font-family: Poppins, sans-serif;
+    font-family: 'Poppins', sans-serif;
     background: linear-gradient(180deg, var(--bg), #fff9fb);
     display: flex;
     justify-content: center;
     align-items: center;
+    min-height: 100vh;
 }
 
 /* --- LAYOUT WRAP --- */
@@ -63,12 +64,26 @@ body {
     gap: 28px;
 }
 
-/* --- LOGO --- */
+/* --- HEADER & LOGO --- */
+header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+header h1 {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+    line-height: 1.4;
+    color: #5e3a47;
+}
+
 .logo {
     width: 64px;
     height: 64px;
     border-radius: 14px;
     overflow: hidden;
+    flex-shrink: 0; /* Mencegah logo gepeng di layar kecil */
 }
 
 .logo img {
@@ -77,8 +92,8 @@ body {
     object-fit: cover;
 }
 
-
 .lead {
+    margin: 0;
     font-size: 14px;
     color: var(--muted);
 }
@@ -93,13 +108,28 @@ body {
     border-radius: 16px;
     padding: 22px;
     display: flex;
+    align-items: center;
     gap: 18px;
     box-shadow: 0 6px 20px rgba(255, 160, 185, 0.08);
+}
+
+.hero h2 {
+    margin: 0 0 8px 0;
+    font-family: 'Pacifico', cursive;
+    font-weight: 400;
+    color: #7b3b4a;
+}
+
+.hero p {
+    margin: 0;
+    font-size: 14px;
+    color: #6a5160;
 }
 
 .art {
     width: 120px;
     height: 120px;
+    flex-shrink: 0; /* Mencegah kotak art menyempit */
     border-radius: 16px;
     background: linear-gradient(135deg, var(--mint), var(--lav));
     display: flex;
@@ -121,13 +151,25 @@ body {
 .feature {
     background: var(--glass);
     backdrop-filter: blur(6px);
-    padding: 12px;
+    padding: 14px;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
+.feature h3 {
+    margin: 0 0 6px 0;
+    font-size: 15px;
+    color: #5e3a47;
+}
+
 .feature p {
+    margin: 0;
     font-size: 13px;
+    color: var(--muted);
+}
+
+footer {
+    margin-top: 20px;
     color: var(--muted);
 }
 
@@ -152,6 +194,7 @@ body {
 
 input[type=email] {
     flex: 1;
+    min-width: 0; /* Penting agar input tidak memaksa lebar keluar layar */
     padding: 12px;
     font-size: 14px;
     border-radius: 12px;
@@ -166,6 +209,7 @@ input[type=email] {
     color: white;
     font-weight: 600;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .btn-ghost {
@@ -222,15 +266,87 @@ input[type=email] {
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 10;
 }
 
 .heart {
     font-size: 18px;
+    color: #d6456b;
 }
 
-/* --- RESPONSIVE --- */
+/* --- RESPONSIVE: TABLET --- */
 @media (max-width: 900px) {
     .wrap {
         grid-template-columns: 1fr;
+        padding: 24px;
+    }
+
+    .float-heart {
+        right: 24px;
+        top: 20px;
+    }
+}
+
+/* --- RESPONSIVE: HP (MOBILE) --- */
+@media (max-width: 600px) {
+    body {
+        padding: 12px; /* Ruang napas pas untuk layar HP */
+    }
+
+    .wrap {
+        padding: 18px;
+        border-radius: 20px;
+        gap: 20px;
+    }
+
+    /* Header ditumpuk rapi ke tengah */
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 18px;
+        word-break: break-word;
+    }
+
+    /* Hero ditumpuk vertikal */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px;
+    }
+
+    .art {
+        width: 84px;
+        height: 84px;
+    }
+
+    /* Fitur jadi 1 kolom penuh */
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    /* Form subscribe ditumpuk agar tombol tidak sempit */
+    .subscribe {
+        flex-direction: column;
+    }
+
+    .subscribe .btn {
+        width: 100%;
+        padding: 12px;
+    }
+
+    /* Tombol preview card dibagi rata */
+    .pc-buttons .btn {
+        flex: 1;
+    }
+
+    /* Perkecil dan geser icon hati agar tidak menutupi teks */
+    .float-heart {
+        width: 36px;
+        height: 36px;
+        right: 14px;
+        top: 14px;
     }
 }
