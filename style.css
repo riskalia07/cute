@@ -43,6 +43,7 @@
 
 html {
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -133,7 +134,7 @@ img {
     font-weight: 600;
 }
 
-/* --- MENU (10 tombol, 5 kolom) --- */
+/* --- MENU (10 card, 5 kolom) --- */
 .menu {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -146,20 +147,30 @@ img {
 .menu-item {
     aspect-ratio: 1 / 1;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 4px;
     text-align: center;
     padding: 4px;
     border-radius: 26px;
     background: linear-gradient(135deg, var(--pink-1), #ffe6ef);
     color: #7b3b4a;
-    font-size: 15px;
     font-weight: 600;
     text-decoration: none;
-    overflow-wrap: anywhere;
     box-shadow: 0 6px 16px rgba(255, 160, 185, 0.12);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     -webkit-tap-highlight-color: transparent;
+}
+
+.menu-icon {
+    font-size: 26px;
+    line-height: 1;
+}
+
+.menu-label {
+    font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
 .menu-item:hover {
@@ -169,6 +180,13 @@ img {
 
 .menu-item:active {
     transform: scale(0.96);
+}
+
+/* card yang belum ada halamannya */
+.menu-item.is-soon {
+    opacity: 0.65;
+    cursor: default;
+    pointer-events: none;
 }
 
 /* --- POSTER BIRTHDAY --- */
@@ -216,9 +234,113 @@ img {
     overflow-wrap: anywhere;
 }
 
+/* --- SECTION UMUM --- */
+.section {
+    margin-top: 48px;
+}
+
+.section-title {
+    margin: 0 0 16px;
+    padding-left: 12px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* --- CARA ORDER --- */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.step-card {
+    background: var(--glass);
+    backdrop-filter: blur(6px);
+    padding: 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 6px 16px rgba(255, 160, 185, 0.1);
+}
+
+.step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--mint), var(--lav));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #6a5160;
+}
+
+.step-card h3 {
+    margin: 12px 0 4px;
+    font-size: 16px;
+    color: #7b3b4a;
+}
+
+.step-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* --- KONTAK --- */
+.contact {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #fff, #fff6f8);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: 0 6px 16px rgba(255, 160, 185, 0.1);
+    color: #7b3b4a;
+    text-decoration: none;
+    min-width: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.contact-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 160, 185, 0.2);
+}
+
+.contact-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffe6ef, #ffd7e6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.contact-card strong {
+    display: block;
+    font-size: 15px;
+}
+
+.contact-card small {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
 /* --- FOOTER --- */
 footer {
-    margin-top: 40px;
+    margin-top: 48px;
     text-align: center;
     color: var(--muted);
 }
@@ -240,6 +362,76 @@ footer {
 
 .heart {
     font-size: 18px;
+}
+
+/* --- HALAMAN TUJUAN (katalog, desain, freebies) --- */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, var(--pink-2), #ff9fb6);
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.page-title {
+    margin: 22px 0 6px;
+    font-size: 28px;
+    color: #7b3b4a;
+}
+
+.page-lead {
+    margin: 0 0 22px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.item-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.item-card {
+    border-radius: 22px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #fff, #fff6f8);
+    box-shadow: 0 6px 16px rgba(255, 160, 185, 0.12);
+}
+
+.item-card .item-img {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg, var(--mint), var(--lav));
+}
+
+.item-card .item-info {
+    padding: 12px 14px 16px;
+}
+
+.item-card h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: #7b3b4a;
+}
+
+.item-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.item-card .price {
+    margin-top: 6px;
+    font-weight: 600;
+    color: #7b3b4a;
 }
 
 /* --- RESPONSIVE: TABLET --- */
@@ -316,7 +508,15 @@ footer {
 
     .menu-item {
         border-radius: 18px;
-        font-size: 11px;
+        gap: 2px;
+    }
+
+    .menu-icon {
+        font-size: 18px;
+    }
+
+    .menu-label {
+        font-size: 10px;
     }
 
     /* poster + tulisan tetap berdampingan */
@@ -337,6 +537,53 @@ footer {
     .poster-title {
         font-size: 18px;
     }
+
+    /* cara order dan kontak jadi 1 kolom */
+    .section {
+        margin-top: 32px;
+    }
+
+    .section-title {
+        font-size: 16px;
+    }
+
+    .steps,
+    .contact {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .step-card {
+        padding: 14px;
+        border-radius: 18px;
+    }
+
+    .contact-card {
+        padding: 12px 14px;
+        border-radius: 18px;
+    }
+
+    footer {
+        margin-top: 32px;
+    }
+
+    /* halaman tujuan */
+    .page-title {
+        font-size: 22px;
+    }
+
+    .item-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .item-card {
+        border-radius: 18px;
+    }
+
+    .item-card .item-info {
+        padding: 10px 12px 14px;
+    }
 }
 
 /* --- HP kecil banget --- */
@@ -350,8 +597,15 @@ footer {
     }
 
     .menu-item {
-        font-size: 10px;
         border-radius: 14px;
+    }
+
+    .menu-icon {
+        font-size: 16px;
+    }
+
+    .menu-label {
+        font-size: 9px;
     }
 
     .poster-title {
@@ -364,5 +618,6 @@ footer {
     * {
         animation: none !important;
         transition: none !important;
+        scroll-behavior: auto !important;
     }
-}
+        }
