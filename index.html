@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -21,117 +21,126 @@
       </video>
   </div>
 
-  <!-- FLOAT HEART & MAIN WRAP -->
-  <div class="page-container">
-    <div class="float-heart"><div class="heart">❤</div></div>
+  <!-- MAIN WRAP -->
+  <main class="wrap hidden" id="main-content" role="main">
 
-    <main class="wrap hidden" id="main-content" role="main">
+    <!-- CARD PROFIL & MENU LINGKARAN -->
+    <section class="profile-card">
+      <div class="profile-banner">
+        <div class="float-heart"><div class="heart">❤</div></div>
+        <div class="logo">
+          <img src="logo.jpeg" alt="logo">
+        </div>
+      </div>
 
-      <section>
-        <!-- HEADER -->
-        <header>
-          <div class="logo">
-            <img src="logo.jpeg" alt="logo">
-          </div>
+      <div class="profile-body">
+        <h1 class="username">Strawberryna</h1>
+        <p class="lead">welcome to my katalog and my handmade display</p>
 
+        <!-- MENU LINGKARAN -->
+        <nav class="circle-menu" aria-label="Menu utama">
+          <a href="#desain" class="circle-item">
+            <span class="circle-btn">🎨</span>
+            <span class="circle-label">Desain</span>
+          </a>
+          <a href="#jualan" class="circle-item">
+            <span class="circle-btn">🛍️</span>
+            <span class="circle-label">Jualan</span>
+          </a>
+          <a href="#jasa" class="circle-item">
+            <span class="circle-btn">✨</span>
+            <span class="circle-label">Jasa</span>
+          </a>
+          <a href="#testi" class="circle-item">
+            <span class="circle-btn">💌</span>
+            <span class="circle-label">Testi</span>
+          </a>
+          <a href="#sosmed" class="circle-item">
+            <span class="circle-btn">🌸</span>
+            <span class="circle-label">Sosmed</span>
+          </a>
+          <a href="#list" class="circle-item">
+            <span class="circle-btn">📋</span>
+            <span class="circle-label">List</span>
+          </a>
+        </nav>
+
+        <!-- HERO -->
+        <div class="hero" id="desain">
+          <div class="art">❤︎</div>
           <div>
-            <h1>
-              <span class="deco">⋆｡‧˚ʚ</span>🍓<span class="deco">ɞ˚‧｡⋆</span>
-              selamat datang di website Strawberryna
-              <span class="deco">⋆｡‧˚ʚ</span>🍓<span class="deco">ɞ˚‧｡⋆</span>
-            </h1>
-            <p class="lead">
-              welcome to my katalog and my handmade display
-            </p>
+            <h2>Hi! Selamat datang 💕</h2>
+            <p>Buat tampilan manis dan ramah pengunjung. Template ini responsif dan mudah dimodifikasi.</p>
           </div>
-        </header>
+        </div>
 
-        <!-- CONTENT SECTION -->
-        <div class="content">
+        <!-- FEATURES -->
+        <div class="features" id="jualan">
+          <div class="feature">
+            <h3>Palet Pastel</h3>
+            <p>Gunakan kombinasi pink lembut, mint, dan lavendel untuk feel yang dreamy.</p>
+          </div>
 
-          <!-- HERO -->
-          <div class="hero">
-            <div class="art">❤︎</div>
+          <div class="feature" id="jasa">
+            <h3>Tipografi Friendly</h3>
+            <p>Font 'Poppins' dan aksen 'Pacifico' untuk judul membuat kesan ramah.</p>
+          </div>
 
+          <div class="feature" id="testi">
+            <h3>Cards & Shadows</h3>
+            <p>Gunakan border-radius besar dan bayangan lembut untuk estetika modern "cute".</p>
+          </div>
+
+          <div class="feature" id="list">
+            <h3>Micro-interactions</h3>
+            <p>Hover sederhana dan animasi kecil meningkatkan kesan playful.</p>
+          </div>
+        </div>
+
+        <!-- PANEL / NEWSLETTER & PREVIEW -->
+        <aside class="panel" id="sosmed">
+          <div style="display:flex;justify-content:space-between;align-items:center">
             <div>
-              <h2>Hi! Selamat datang 💕</h2>
-              <p>Buat tampilan manis dan ramah pengunjung. Template ini responsif dan mudah dimodifikasi.</p>
+              <strong>Newsletter</strong>
+              <div class="note">Dapatkan update & freebies</div>
             </div>
+            <div style="font-size:20px">📬</div>
           </div>
 
-          <!-- FEATURES -->
-          <div class="features">
-            <div class="feature">
-              <h3>Palet Pastel</h3>
-              <p>Gunakan kombinasi pink lembut, mint, dan lavendel untuk feel yang dreamy.</p>
-            </div>
-
-            <div class="feature">
-              <h3>Tipografi Friendly</h3>
-              <p>Font 'Poppins' dan aksen 'Pacifico' untuk judul membuat kesan ramah.</p>
-            </div>
-
-            <div class="feature">
-              <h3>Cards & Shadows</h3>
-              <p>Gunakan border-radius besar dan bayangan lembut untuk estetika modern "cute".</p>
-            </div>
-
-            <div class="feature">
-              <h3>Micro-interactions</h3>
-              <p>Hover sederhana dan animasi kecil meningkatkan kesan playful.</p>
-            </div>
+          <div class="subscribe" style="margin-top:12px">
+            <input type="email" placeholder="email@example.com">
+            <button class="btn">Subscribe</button>
           </div>
 
-          <!-- FOOTER -->
-          <footer>
-            <small>Made with lots of pastel vibes ✨ — Edit sesuai selera kamu.</small>
-          </footer>
-
-        </div>
-      </section>
-
-      <!-- RIGHT PANEL -->
-      <aside class="panel">
-
-        <div class="panel-top">
-          <div>
-            <strong>Newsletter</strong>
-            <div class="note">Dapatkan update & freebies</div>
-          </div>
-          <div class="panel-icon">📬</div>
-        </div>
-
-        <div class="subscribe">
-          <input type="email" placeholder="email@example.com">
-          <button class="btn">Subscribe</button>
-        </div>
-
-        <!-- PREVIEW CARD -->
-        <div class="preview-card">
-          <div class="pc-head">
-            <div>
-              <strong>Mini gallery</strong>
-              <div class="note">Contoh card untuk portofolio</div>
+          <div class="preview-card">
+            <div class="pc-head">
+              <div>
+                <strong>Mini gallery</strong>
+                <div class="note">Contoh card untuk portofolio</div>
+              </div>
+              <div style="font-size:18px">🖼️</div>
             </div>
-            <div class="pc-icon">🖼️</div>
+
+            <div class="avatars">
+              <div class="avatar">A</div>
+              <div class="avatar">B</div>
+              <div class="avatar">C</div>
+            </div>
+
+            <div class="pc-buttons">
+              <button class="btn">Lihat</button>
+              <button class="btn btn-ghost">Share</button>
+            </div>
           </div>
+        </aside>
 
-          <div class="avatars">
-            <div class="avatar">A</div>
-            <div class="avatar">B</div>
-            <div class="avatar">C</div>
-          </div>
+        <footer>
+          <small>Made with lots of pastel vibes ✨ — Edit sesuai selera kamu.</small>
+        </footer>
+      </div>
+    </section>
 
-          <div class="pc-buttons">
-            <button class="btn">Lihat</button>
-            <button class="btn btn-ghost">Share</button>
-          </div>
-        </div>
-
-      </aside>
-
-    </main>
-  </div>
+  </main>
 
   <script src="script.js"></script>
 </body>
