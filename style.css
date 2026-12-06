@@ -4,7 +4,8 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 100%;
+    height: 100vh;
+    height: 100dvh; /* pas di browser HP (address bar naik-turun) */
     background-color: white;
     display: flex;
     justify-content: center;
@@ -31,247 +32,150 @@
     --lav: #efe6ff;
     --cream: #fff6e8;
     --muted: #8b7b82;
-    --glass: rgba(255,255,255,0.65);
+    --glass: rgba(255,255,255,0.6);
     --radius: 18px;
     --soft-shadow: 0 8px 24px rgba(149, 97, 137, 0.12);
 }
 
-*, *::before, *::after {
+* {
     box-sizing: border-box;
 }
 
-html, body {
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
+html {
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
-    padding: 14px;
-    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 28px;
+    font-family: Poppins, sans-serif;
     background: linear-gradient(180deg, var(--bg), #fff9fb);
     display: flex;
     justify-content: center;
     align-items: flex-start;
     min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
 }
 
-/* --- MAIN WRAP --- */
+img {
+    max-width: 100%;
+}
+
+/* --- PAGE WRAPPER --- */
+.page {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* --- LAYOUT WRAP --- */
 .wrap {
     width: 100%;
-    max-width: 520px;
-    padding: 16px;
-    border-radius: 26px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 249, 252, 0.96));
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 249, 252, 0.95));
     box-shadow: var(--soft-shadow);
-    border: 1px solid rgba(255, 182, 193, 0.35);
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 28px;
 }
 
-/* --- 1. CARD HEADER PROFIL --- */
-.top-profile-card {
-    position: relative;
-    background: linear-gradient(135deg, var(--pink-1), var(--lav));
-    border-radius: 22px;
-    padding: 16px 48px 16px 16px;
+/* supaya .hidden tidak ketimpa display:grid dari .wrap */
+.wrap.hidden {
+    display: none;
+}
+
+.main-section {
+    min-width: 0; /* cegah konten grid melebar keluar layar */
+}
+
+/* --- HEADER --- */
+.site-header {
     display: flex;
     align-items: center;
-    gap: 14px;
-    box-shadow: 0 6px 18px rgba(149, 97, 137, 0.1);
+    gap: 16px;
 }
 
+.header-text {
+    min-width: 0;
+}
+
+.header-text h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.header-text .lead {
+    margin: 0;
+}
+
+/* --- LOGO --- */
 .logo {
-    width: 72px;
-    height: 72px;
-    border-radius: 18px;
-    overflow: hidden;
-    background: #fff;
-    border: 3px solid #fff;
+    width: 64px;
+    height: 64px;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(149, 97, 137, 0.12);
+    border-radius: 14px;
+    overflow: hidden;
 }
 
 .logo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
 }
 
-.brand-name {
-    font-size: 20px;
-    font-weight: 700;
-    color: #5e3a47;
-    line-height: 1.2;
-    min-width: 0;
-    overflow-wrap: break-word;
-}
-
-.float-heart {
-    position: absolute;
-    right: 12px;
-    top: 12px;
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #ffd3e0, #ffc0d0);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.heart {
+.lead {
     font-size: 14px;
-    color: #b84a68;
-}
-
-/* --- 2. TEKS SAMBUTAN --- */
-.welcome-sub {
-    margin: 14px 0 10px;
-    font-size: 13px;
-    font-weight: 600;
-    color: #5e3a47;
-}
-
-/* --- 3. GRID 10 KOTAK MENU (2 BARIS x 5 KOLOM) --- */
-.menu-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 7px;
-}
-
-.menu-tile {
-    aspect-ratio: 1 / 1;
-    border-radius: 13px;
-    background: linear-gradient(180deg, var(--pink-1), rgba(255, 211, 224, 0.55));
-    border: 1px solid rgba(255, 182, 193, 0.5);
-    text-decoration: none;
-    color: #5e3a47;
-    font-size: 10.5px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 4px;
-    overflow-wrap: anywhere;
-    box-shadow: 0 4px 10px rgba(255, 160, 185, 0.1);
-}
-
-.menu-tile.active {
-    background: linear-gradient(135deg, var(--pink-2), #ff9fb6);
-    color: #fff;
-}
-
-/* --- 4. EVENT / POSTER BIRTHDAY & FREEBIES --- */
-.event-section {
-    margin-top: 20px;
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 12px;
-    align-items: center;
-}
-
-.event-poster-box {
-    min-height: 155px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, var(--lav), var(--pink-1));
-    border: 1px solid rgba(255, 182, 193, 0.45);
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.poster-placeholder {
-    margin: 0;
-    font-size: 11.5px;
-    line-height: 1.45;
-    color: #5e3a47;
-}
-
-.event-info {
-    text-align: left;
-    min-width: 0;
-}
-
-.event-kicker {
-    margin: 0 0 2px;
-    font-size: 11.5px;
-    font-weight: 600;
     color: var(--muted);
 }
 
-.event-title {
-    margin: 0 0 6px;
-    font-family: 'Times New Roman', Georgia, serif;
-    font-size: 18px;
-    line-height: 1.15;
-    font-weight: 700;
-    color: #5e3a47;
-    text-transform: uppercase;
-    overflow-wrap: break-word;
-}
-
-.event-detail {
-    margin: 0;
-    font-size: 11.5px;
-    color: var(--muted);
-    line-height: 1.45;
-}
-
-/* --- 5. KEKURANGAN DARI KODE AWAL --- */
 .content {
-    padding: 18px 0 4px;
+    padding: 18px 0 6px;
 }
 
+/* --- HERO BANNER --- */
 .hero {
     background: linear-gradient(180deg, var(--pink-1), rgba(255, 215, 225, 0.6));
     border-radius: 16px;
-    padding: 14px;
+    padding: 22px;
     display: flex;
-    align-items: center;
-    gap: 12px;
+    gap: 18px;
     box-shadow: 0 6px 20px rgba(255, 160, 185, 0.08);
 }
 
-.hero > div:last-child {
+.hero-text {
     min-width: 0;
-    flex: 1;
 }
 
-.hero h2 {
-    margin: 0 0 4px;
-    font-size: 15px;
-    color: #6d3b4c;
-}
-
-.hero p {
-    margin: 0;
-    font-size: 12.5px;
-    color: #6a5160;
+.hero-text h2 {
+    margin-top: 0;
 }
 
 .art {
-    width: 64px;
-    height: 64px;
+    width: 120px;
+    height: 120px;
     flex-shrink: 0;
     border-radius: 16px;
     background: linear-gradient(135deg, var(--mint), var(--lav));
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+    font-size: 26px;
     font-weight: 600;
     color: #6a5160;
 }
 
+/* --- FEATURES --- */
 .features {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 12px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
 }
 
 .feature {
@@ -279,33 +183,41 @@ body {
     backdrop-filter: blur(6px);
     padding: 12px;
     border-radius: 12px;
-    border: 1px solid rgba(255, 182, 193, 0.4);
-    min-width: 0;
+    border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
 .feature h3 {
-    margin: 0 0 4px;
-    font-size: 13.5px;
-    color: #6d3b4c;
+    margin-top: 0;
 }
 
 .feature p {
-    margin: 0;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted);
 }
 
+/* --- PANEL --- */
 .panel {
-    margin-top: 12px;
     background: linear-gradient(180deg, var(--cream), #fff);
-    padding: 14px;
+    padding: 18px;
     border-radius: 16px;
-    border: 1px solid rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    min-width: 0;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.panel-icon {
+    font-size: 20px;
 }
 
 .note {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .subscribe {
@@ -316,11 +228,11 @@ body {
 
 input[type=email] {
     flex: 1;
-    min-width: 0;
-    padding: 10px 12px;
-    font-size: 13px;
+    min-width: 0; /* biar input bisa mengecil di layar sempit */
+    padding: 12px;
+    font-size: 14px;
     border-radius: 12px;
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .btn {
@@ -330,19 +242,19 @@ input[type=email] {
     border-radius: 12px;
     color: white;
     font-weight: 600;
-    font-size: 13px;
+    font-family: inherit;
     cursor: pointer;
-    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .btn-ghost {
     background: transparent;
     color: #7b3b4a;
-    border: 1px solid rgba(123, 59, 74, 0.14);
+    border: 1px solid rgba(123, 59, 74, 0.08);
 }
 
 .preview-card {
-    margin-top: 14px;
+    margin-top: 18px;
     padding: 12px;
     border-radius: 12px;
     background: linear-gradient(180deg, #fff, #fff6f8);
@@ -352,17 +264,22 @@ input[type=email] {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
+}
+
+.pc-icon {
+    font-size: 18px;
 }
 
 .avatars {
     display: flex;
     gap: 8px;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
 .avatar {
-    width: 42px;
-    height: 42px;
+    width: 48px;
+    height: 48px;
     border-radius: 12px;
     background: linear-gradient(135deg, #ffe6ef, #ffd7e6);
     display: flex;
@@ -378,28 +295,146 @@ input[type=email] {
     gap: 8px;
 }
 
-footer {
-    margin-top: 14px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 12px;
+.float-heart {
+    position: absolute;
+    right: 60px;
+    top: 30px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ffd3e0, #ffc0d0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
 }
 
-@media (max-width: 380px) {
-    .brand-name {
-        font-size: 17px;
+.heart {
+    font-size: 18px;
+}
+
+/* --- RESPONSIVE: TABLET --- */
+@media (max-width: 900px) {
+    body {
+        padding: 20px;
+    }
+
+    .wrap {
+        grid-template-columns: 1fr;
+        padding: 28px;
+    }
+
+    .float-heart {
+        right: 32px;
+        top: 20px;
+    }
+}
+
+/* --- RESPONSIVE: HP --- */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+        padding: 18px;
+        border-radius: 22px;
+        gap: 18px;
+    }
+
+    .float-heart {
+        right: 14px;
+        top: 12px;
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+    }
+
+    .heart {
+        font-size: 15px;
+    }
+
+    /* header: logo di atas, teks di bawah, rata tengah */
+    .site-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
     }
 
     .logo {
-        width: 60px;
-        height: 60px;
+        width: 72px;
+        height: 72px;
     }
 
-    .menu-tile {
-        font-size: 9.5px;
+    .header-text h1 {
+        font-size: 17px;
     }
 
-    .event-title {
+    .lead {
+        font-size: 13px;
+    }
+
+    /* hero jadi vertikal */
+    .hero {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .art {
+        width: 96px;
+        height: 96px;
+    }
+
+    /* fitur jadi 1 kolom */
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    /* newsletter: input dan tombol ditumpuk */
+    .subscribe {
+        flex-direction: column;
+    }
+
+    input[type=email] {
+        font-size: 16px; /* 16px mencegah iOS zoom otomatis saat input diketuk */
+        width: 100%;
+    }
+
+    .btn {
+        min-height: 44px; /* ukuran minimum area sentuh */
+        padding: 12px 14px;
+    }
+
+    .subscribe .btn {
+        width: 100%;
+    }
+
+    .pc-buttons .btn {
+        flex: 1;
+    }
+}
+
+/* --- HP kecil banget --- */
+@media (max-width: 360px) {
+    .wrap {
+        padding: 14px;
+    }
+
+    .header-text h1 {
         font-size: 15px;
     }
 }
+
+/* --- Kurangi animasi kalau pengguna mengaktifkan reduce motion --- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+    }
