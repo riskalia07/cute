@@ -338,6 +338,142 @@ img {
     overflow-wrap: anywhere;
 }
 
+/* --- EXTRAS: FEATURES (kiri) + PANEL (kanan) --- */
+.extras {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 28px;
+    align-items: start;
+    margin-top: 48px;
+}
+
+.extras > * {
+    min-width: 0; /* cegah konten grid melebar keluar layar */
+}
+
+/* --- FEATURES --- */
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.feature {
+    background: var(--glass);
+    backdrop-filter: blur(6px);
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.feature h3 {
+    margin-top: 0;
+}
+
+.feature p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* --- PANEL --- */
+.panel {
+    background: linear-gradient(180deg, var(--cream), #fff);
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.panel-icon {
+    font-size: 20px;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.subscribe {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+input[type=email] {
+    flex: 1;
+    min-width: 0; /* biar input bisa mengecil di layar sempit */
+    padding: 12px;
+    font-size: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.btn {
+    background: linear-gradient(90deg, var(--pink-2), #ff9fb6);
+    border: none;
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: #7b3b4a;
+    border: 1px solid rgba(123, 59, 74, 0.08);
+}
+
+.preview-card {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #fff, #fff6f8);
+}
+
+.pc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.pc-icon {
+    font-size: 18px;
+}
+
+.avatars {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffe6ef, #ffd7e6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #7b3b4a;
+}
+
+.pc-buttons {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+}
+
 /* --- FOOTER --- */
 footer {
     margin-top: 48px;
@@ -447,6 +583,12 @@ footer {
     .float-heart {
         right: 32px;
         top: 20px;
+    }
+
+    /* features dan panel ditumpuk */
+    .extras {
+        grid-template-columns: 1fr;
+        gap: 18px;
     }
 }
 
@@ -563,6 +705,37 @@ footer {
         border-radius: 18px;
     }
 
+    /* features jadi 1 kolom, panel newsletter menyesuaikan */
+    .extras {
+        margin-top: 32px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .subscribe {
+        flex-direction: column;
+    }
+
+    input[type=email] {
+        font-size: 16px; /* 16px mencegah iOS zoom otomatis saat input diketuk */
+        width: 100%;
+    }
+
+    .btn {
+        min-height: 44px; /* ukuran minimum area sentuh */
+        padding: 12px 14px;
+    }
+
+    .subscribe .btn {
+        width: 100%;
+    }
+
+    .pc-buttons .btn {
+        flex: 1;
+    }
+
     footer {
         margin-top: 32px;
     }
@@ -620,4 +793,4 @@ footer {
         transition: none !important;
         scroll-behavior: auto !important;
     }
-        }
+                                  }
