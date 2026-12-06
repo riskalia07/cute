@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
@@ -21,23 +21,25 @@
       </video>
   </div>
 
-  <!-- FLOAT HEART -->
-  <div style="position:relative;max-width:1200px;width:100%">
+  <!-- FLOAT HEART & MAIN WRAP -->
+  <div class="page-container">
     <div class="float-heart"><div class="heart">❤</div></div>
 
-    <!-- MAIN WRAP -->
     <main class="wrap hidden" id="main-content" role="main">
 
       <section>
         <!-- HEADER -->
         <header>
           <div class="logo">
-    <img src="logo.jpeg" alt="logo">
-</div>
-
+            <img src="logo.jpeg" alt="logo">
+          </div>
 
           <div>
-            <h1>⋆｡‧˚ʚ🍓ɞ˚‧｡⋆selamat datang di website Strawberryna⋆｡‧˚ʚ🍓ɞ˚‧｡⋆</h1>
+            <h1>
+              <span class="deco">⋆｡‧˚ʚ</span>🍓<span class="deco">ɞ˚‧｡⋆</span>
+              selamat datang di website Strawberryna
+              <span class="deco">⋆｡‧˚ʚ</span>🍓<span class="deco">ɞ˚‧｡⋆</span>
+            </h1>
             <p class="lead">
               welcome to my katalog and my handmade display
             </p>
@@ -91,15 +93,15 @@
       <!-- RIGHT PANEL -->
       <aside class="panel">
 
-        <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="panel-top">
           <div>
             <strong>Newsletter</strong>
             <div class="note">Dapatkan update & freebies</div>
           </div>
-          <div style="font-size:20px">📬</div>
+          <div class="panel-icon">📬</div>
         </div>
 
-        <div class="subscribe" style="margin-top:12px">
+        <div class="subscribe">
           <input type="email" placeholder="email@example.com">
           <button class="btn">Subscribe</button>
         </div>
@@ -111,7 +113,7 @@
               <strong>Mini gallery</strong>
               <div class="note">Contoh card untuk portofolio</div>
             </div>
-            <div style="font-size:18px">🖼️</div>
+            <div class="pc-icon">🖼️</div>
           </div>
 
           <div class="avatars">
