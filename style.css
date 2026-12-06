@@ -373,16 +373,16 @@ img {
 .feature p {
     font-size: 13px;
     color: var(--muted);
-}
-
-/* --- PANEL --- */
+}/* --- PANEL (pembungkus sub card) --- */
 .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     background: linear-gradient(180deg, var(--cream), #fff);
     padding: 18px;
     border-radius: 16px;
     border: 1px solid rgba(0, 0, 0, 0.03);
 }
-
 .panel-head {
     display: flex;
     justify-content: space-between;
@@ -431,12 +431,16 @@ input[type=email] {
     color: #7b3b4a;
     border: 1px solid rgba(123, 59, 74, 0.08);
 }
-
+/* --- SUB CARD --- */
 .preview-card {
-    margin-top: 18px;
-    padding: 12px;
-    border-radius: 12px;
+    padding: 14px;
+    border-radius: 14px;
     background: linear-gradient(180deg, #fff, #fff6f8);
+    box-shadow: 0 4px 12px rgba(255, 160, 185, 0.1);
+}
+
+.newsletter-card .subscribe {
+    margin-top: 12px;
 }
 
 .pc-head {
