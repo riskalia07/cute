@@ -36,7 +36,7 @@
     --soft-shadow: 0 8px 24px rgba(149, 97, 137, 0.12);
 }
 
-* {
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
@@ -47,8 +47,8 @@ html, body {
 }
 
 body {
-    padding: 16px;
-    font-family: Poppins, sans-serif;
+    padding: 14px;
+    font-family: 'Poppins', sans-serif;
     background: linear-gradient(180deg, var(--bg), #fff9fb);
     display: flex;
     justify-content: center;
@@ -60,7 +60,7 @@ body {
 .wrap {
     width: 100%;
     max-width: 520px;
-    padding: 18px;
+    padding: 16px;
     border-radius: 26px;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 249, 252, 0.96));
     box-shadow: var(--soft-shadow);
@@ -72,17 +72,17 @@ body {
     position: relative;
     background: linear-gradient(135deg, var(--pink-1), var(--lav));
     border-radius: 22px;
-    padding: 18px 20px;
+    padding: 16px 48px 16px 16px;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     box-shadow: 0 6px 18px rgba(149, 97, 137, 0.1);
 }
 
 .logo {
-    width: 82px;
-    height: 82px;
-    border-radius: 20px;
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
     overflow: hidden;
     background: #fff;
     border: 3px solid #fff;
@@ -94,13 +94,15 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
 .brand-name {
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 700;
     color: #5e3a47;
-    letter-spacing: -0.3px;
+    line-height: 1.2;
+    min-width: 0;
     overflow-wrap: break-word;
 }
 
@@ -108,24 +110,25 @@ body {
     position: absolute;
     right: 12px;
     top: 12px;
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border-radius: 10px;
     background: linear-gradient(135deg, #ffd3e0, #ffc0d0);
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 
 .heart {
-    font-size: 15px;
+    font-size: 14px;
     color: #b84a68;
 }
 
 /* --- 2. TEKS SAMBUTAN --- */
 .welcome-sub {
-    margin: 16px 0 12px;
-    font-size: 14px;
+    margin: 14px 0 10px;
+    font-size: 13px;
     font-weight: 600;
     color: #5e3a47;
 }
@@ -134,17 +137,17 @@ body {
 .menu-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
+    gap: 7px;
 }
 
 .menu-tile {
     aspect-ratio: 1 / 1;
-    border-radius: 14px;
+    border-radius: 13px;
     background: linear-gradient(180deg, var(--pink-1), rgba(255, 211, 224, 0.55));
     border: 1px solid rgba(255, 182, 193, 0.5);
     text-decoration: none;
     color: #5e3a47;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     display: flex;
     align-items: center;
@@ -153,7 +156,6 @@ body {
     padding: 4px;
     overflow-wrap: anywhere;
     box-shadow: 0 4px 10px rgba(255, 160, 185, 0.1);
-    transition: transform 0.15s ease;
 }
 
 .menu-tile.active {
@@ -161,25 +163,21 @@ body {
     color: #fff;
 }
 
-.menu-tile:active {
-    transform: scale(0.95);
-}
-
 /* --- 4. EVENT / POSTER BIRTHDAY & FREEBIES --- */
 .event-section {
-    margin-top: 22px;
+    margin-top: 20px;
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 14px;
+    gap: 12px;
     align-items: center;
 }
 
 .event-poster-box {
-    min-height: 165px;
+    min-height: 155px;
     border-radius: 18px;
     background: linear-gradient(135deg, var(--lav), var(--pink-1));
     border: 1px solid rgba(255, 182, 193, 0.45);
-    padding: 14px;
+    padding: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -188,7 +186,7 @@ body {
 
 .poster-placeholder {
     margin: 0;
-    font-size: 12px;
+    font-size: 11.5px;
     line-height: 1.45;
     color: #5e3a47;
 }
@@ -200,7 +198,7 @@ body {
 
 .event-kicker {
     margin: 0 0 2px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--muted);
 }
@@ -208,7 +206,7 @@ body {
 .event-title {
     margin: 0 0 6px;
     font-family: 'Times New Roman', Georgia, serif;
-    font-size: 20px;
+    font-size: 18px;
     line-height: 1.15;
     font-weight: 700;
     color: #5e3a47;
@@ -218,59 +216,62 @@ body {
 
 .event-detail {
     margin: 0;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
     line-height: 1.45;
 }
 
 /* --- 5. KEKURANGAN DARI KODE AWAL --- */
 .content {
-    padding: 20px 0 4px;
+    padding: 18px 0 4px;
 }
 
-/* --- HERO BANNER --- */
 .hero {
     background: linear-gradient(180deg, var(--pink-1), rgba(255, 215, 225, 0.6));
     border-radius: 16px;
-    padding: 16px;
+    padding: 14px;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     box-shadow: 0 6px 20px rgba(255, 160, 185, 0.08);
+}
+
+.hero > div:last-child {
+    min-width: 0;
+    flex: 1;
 }
 
 .hero h2 {
     margin: 0 0 4px;
-    font-size: 16px;
+    font-size: 15px;
     color: #6d3b4c;
 }
 
 .hero p {
     margin: 0;
-    font-size: 13px;
+    font-size: 12.5px;
     color: #6a5160;
 }
 
 .art {
-    width: 72px;
-    height: 72px;
+    width: 64px;
+    height: 64px;
     flex-shrink: 0;
     border-radius: 16px;
     background: linear-gradient(135deg, var(--mint), var(--lav));
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 600;
     color: #6a5160;
 }
 
-/* --- FEATURES --- */
 .features {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 14px;
+    gap: 10px;
+    margin-top: 12px;
 }
 
 .feature {
@@ -279,11 +280,12 @@ body {
     padding: 12px;
     border-radius: 12px;
     border: 1px solid rgba(255, 182, 193, 0.4);
+    min-width: 0;
 }
 
 .feature h3 {
     margin: 0 0 4px;
-    font-size: 14px;
+    font-size: 13.5px;
     color: #6d3b4c;
 }
 
@@ -293,11 +295,10 @@ body {
     color: var(--muted);
 }
 
-/* --- PANEL --- */
 .panel {
-    margin-top: 14px;
+    margin-top: 12px;
     background: linear-gradient(180deg, var(--cream), #fff);
-    padding: 16px;
+    padding: 14px;
     border-radius: 16px;
     border: 1px solid rgba(0, 0, 0, 0.04);
 }
@@ -316,7 +317,7 @@ body {
 input[type=email] {
     flex: 1;
     min-width: 0;
-    padding: 11px 12px;
+    padding: 10px 12px;
     font-size: 13px;
     border-radius: 12px;
     border: 1px solid rgba(0, 0, 0, 0.08);
@@ -360,8 +361,8 @@ input[type=email] {
 }
 
 .avatar {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 12px;
     background: linear-gradient(135deg, #ffe6ef, #ffd7e6);
     display: flex;
@@ -378,40 +379,27 @@ input[type=email] {
 }
 
 footer {
-    margin-top: 16px;
+    margin-top: 14px;
     text-align: center;
     color: var(--muted);
     font-size: 12px;
 }
 
-/* --- PENYESUAIAN HP KECIL --- */
-@media (max-width: 400px) {
-    body {
-        padding: 10px;
-    }
-
-    .wrap {
-        padding: 14px;
-    }
-
+@media (max-width: 380px) {
     .brand-name {
-        font-size: 20px;
+        font-size: 17px;
     }
 
-    .menu-grid {
-        gap: 6px;
+    .logo {
+        width: 60px;
+        height: 60px;
     }
 
     .menu-tile {
-        font-size: 10px;
-        border-radius: 11px;
-    }
-
-    .event-section {
-        gap: 10px;
+        font-size: 9.5px;
     }
 
     .event-title {
-        font-size: 16px;
+        font-size: 15px;
     }
 }
